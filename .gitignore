@@ -1,0 +1,19 @@
+# Release assets are attached to GitHub releases, never committed.
+*.zip
+*.tar.gz
+*.sha256
+SHA256SUMS
+sixm-server-*/
+sixm-data/
+node_modules/
+.env
+.env.*
+*.log
+*.pfx
+*.p12
+*.pem
+*.key
+*.sqlite*
+*.dmp
+.DS_Store
+Thumbs.db

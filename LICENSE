@@ -1,0 +1,5 @@
+Release review notice
+
+A public licence has not yet been granted for this staging tree. The proposed licence for its original material (the documentation, the installer script and the Pterodactyl egg) is MIT. Existing rights, notices and third-party terms continue to apply. No permission to redistribute any private component or trade mark is granted here.
+
+The SixM server binaries attached to releases and published on downloads.sixm.win are not covered by this file. They are provided under the terms in each download's README.md and notices/ folder (including notices/COMMUNITY-HOSTING.txt and the third-party notices), which travel with the binaries.
