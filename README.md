@@ -10,6 +10,27 @@ release notes, and each [release](https://github.com/PlaySixM/server/releases) c
 archives. The server's source code is not public. The current version is **0.2.38**
 ([changelog](CHANGELOG.md)).
 
+## From zero to a listed server
+
+One numbered guide per way of hosting, each ending with the server in the launcher's list:
+
+| Where | Guide |
+|---|---|
+| Linux VPS or home server (systemd) | [guides/linux.md](guides/linux.md) |
+| Windows | [guides/windows.md](guides/windows.md) |
+| Pterodactyl | [guides/pterodactyl.md](guides/pterodactyl.md) |
+| "Unverified", "Never connected", not listed | [guides/troubleshooting.md](guides/troubleshooting.md) |
+
+Every path has the same three steps:
+
+1. Create a registration at https://sixm.win/developers (**Directory visibility: Public**).
+2. Install and start the server, and save the registration's ID and key on it.
+3. Run the doctor (`sudo sixm doctor`, `doctor.cmd`). It checks the whole setup and lists what is
+   left to fix.
+
+From 0.2.39 the server sends sixm.win a heartbeat itself. The website shows it online, checks that
+the game port is reachable, and the launcher lists it.
+
 ## Install
 
 ### Linux, in one line
@@ -66,6 +87,23 @@ and prints the join block. [Windows guide](https://github.com/PlaySixM/docs/blob
 - **The PC you play on:** the launcher's **Host a Server**, template "SixM Online freeroam".
 - **Docker:** the image `ghcr.io/playsixm/sixm-server` is not published yet.
 
+## Get listed in the launcher
+
+A running server is joinable by address, port and TLS key (below). To be in the launcher's
+server list, register it at https://sixm.win/developers and save the registration on the server:
+
+| Install | Command |
+|---|---|
+| Linux installer | `sudo sixm register` |
+| Archive on Linux | `./start.sh --register --configure` |
+| Windows | double-click `register.cmd` |
+| Pterodactyl | Startup tab: **Registration ID** and **Registration Key**, then **Restart** |
+| Docker | `SIXM_REGISTRATION_ID` and `SIXM_REGISTRATION_KEY` |
+
+The server then sends a heartbeat every 30 seconds. With **Public** visibility and a reachable game
+port, it is listed. The registration's owner becomes the server's owner in game automatically.
+`sudo sixm doctor` / `doctor.cmd` checks every step. Needs server 0.2.39 or newer.
+
 ## Let players in: the join block
 
 When the server is up it prints what players enter in the launcher under **Servers > Add server**:
@@ -93,7 +131,8 @@ server console (`sudo sixm cmd operator set YourName owner` on a Linux install).
 |---|---|---|
 | 30122 (default; `--port`) | TCP | Players. Proximity voice uses the same connection |
 
-That is the only port to open. The Linux installer opens it in ufw or firewalld; the Windows start
+That is the only inbound port to open. The server also needs outbound HTTPS (TCP 443) to
+`auth.sixm.win` for sign-in keys and registration heartbeats. The Linux installer opens it in ufw or firewalld; the Windows start
 offers to open it in Windows Firewall. A cloud provider's own firewall (a security group) and a
 home router's port forward are yours to set. Players are protected by SixM account sign-in and
 the TLS pin, so the port stays open to everyone. The management API for panels is off by default;
