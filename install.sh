@@ -9,6 +9,13 @@
 #       --name "My server" --description "..." --max-players 32 --port 30122 \
 #       [--public-address 203.0.113.10] [--no-firewall] [--no-auto-update]
 #
+# Listed in the launcher: create a registration at https://sixm.win/developers, then either
+# pass it here (the key through the environment, never the command line):
+#
+#   curl -fsSL https://downloads.sixm.win/server/install.sh | sudo SIXM_REGISTRATION_KEY=sm1_... bash -s -- --registration srv_...
+#
+# or, after the install, run: sudo sixm register (it asks for the key). sudo sixm doctor checks it all.
+#
 # It downloads the newest Linux server artifact, checks its SHA-256 and every file's checksum, then
 # hands over to the sixm command inside it, which installs /srv/sixm, a systemd service, the TLS
 # identity, the firewall rule and hourly auto-update, and prints what players enter in the launcher.
