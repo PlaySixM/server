@@ -1,0 +1,63 @@
+name: Server hosting help
+description: Installing, configuring or running a SixM server (Linux, Windows, Pterodactyl, Docker).
+labels: ["question", "hosting"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [server manual](https://github.com/PlaySixM/docs/blob/main/hosting/README.md) and [troubleshooting](https://github.com/PlaySixM/docs/blob/main/hosting/troubleshooting.md) first: most join and port problems are answered there.
+        **Never paste** `sixm-data/state`, the TLS private key, management API keys or account tokens.
+  - type: input
+    id: version
+    attributes:
+      label: Server version
+      description: "`sixm status`, or the `VERSION` file in the server folder."
+      placeholder: "0.2.38"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Linux one-line installer (install.sh)
+        - Windows archive (start.cmd)
+        - Pterodactyl egg
+        - Docker
+        - Plain Linux archive
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and host
+      placeholder: "Ubuntu 24.04 on a VPS / Windows 11 at home behind a router"
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you are trying to do
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened instead
+      description: Error messages, what players see, what you already tried.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console or log output (redacted)
+      description: "`sixm logs -n 100` on Linux, or the console window on Windows."
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read the troubleshooting page.
+          required: true
+        - label: I removed keys, tokens and anything from sixm-data/state.
+          required: true
