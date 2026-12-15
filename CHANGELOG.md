@@ -3,6 +3,79 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.40 (December 2026)
+
+0.2.39 was never published for servers, so 0.2.40 contains everything since 0.2.38.
+
+### Hosting
+
+- **Listed in the launcher: registration on sixm.win.** The server itself sends sixm.win a
+  heartbeat every 30 seconds; no agent, Python or management API is needed. Create a server on
+  https://sixm.win/developers (Directory visibility: Public), then save its registration ID and key
+  on the host: `sudo sixm register` (Linux installer), `./start.sh --register --configure` (archive),
+  `register.cmd` (Windows), the egg's **Registration ID** and **Registration Key** (Pterodactyl), or
+  `SIXM_REGISTRATION_ID` / `SIXM_REGISTRATION_KEY` (environment). A running server picks them up
+  within seconds. The installer also takes `--registration srv_...` with the key in
+  `SIXM_REGISTRATION_KEY`. Unregistered servers stay joinable by address, port and TLS key.
+- **The doctor.** `sudo sixm doctor`, `./doctor.sh` or `doctor.cmd` checks the version, the
+  settings, the TLS key, the host firewall, HTTPS to the account service and the clock, the
+  registration and last heartbeat, the website's TCP check of the game port and whether the
+  launcher lists the server, and ends with numbered next steps. The `registration` console command
+  prints the registration state.
+- **The SixM Online preset runs 15 resources.** `online.creator`, `online.garage`,
+  `online.minigolf`, `online.missions`, `online.pool` and `online.social` are new since 0.2.38. Each
+  has its grant in the preset's `gameplay.toml`.
+- **Pterodactyl egg:** Registration ID and Registration Key variables (leave them empty if you do
+  not list the server).
+- **Tested:** the Windows zip and the Linux tarball (fresh start and auto-update from an earlier
+  version), the Linux installer on Ubuntu 24.04 with systemd and ufw, and the egg in Pterodactyl's
+  installer and runtime images.
+
+### Server and resources
+
+- **Server pages are shown in game.** A resource's `[client] ui` pages are sent to players and open
+  over the game; their buttons call the resource's Lua methods. Every page needs an `api.json` that
+  lists each method it calls, with `"permission": "app.call:<method>"` (no wildcard):
+  `{"methods": {"acme.shop.buy": {"permission": "app.call:acme.shop.buy"}}}`. The page runs under
+  `script-src 'self'`: an inline `<script>` or an `onclick="..."` attribute never runs, so put the
+  code in a `.js` file. The server prints a `content_warning` line, and `--check-resources` a
+  warning, for a page without `api.json`, a method with the wrong permission or inline code; the
+  page is still sent. `sixm-server --new-resource <id> --ui` in 0.2.40 still writes a page without
+  `api.json`: add one.
+- **Outbound HTTP for resources (new).** `msix.http.request`, `result`, `poll`, `cancel` and
+  `allowed` (permission `http.request`) call an outside backend over HTTPS without blocking the
+  server; the response arrives as the `http.response` event. Deny by default: the owner lists every
+  reachable URL prefix in `gameplay.toml` `[http] allow` (or per resource in
+  `[http.resources."<id>"]`) and can add secret headers the script never sees. An official realm
+  refuses every request unless `[http] allow_on_official_realm = true`. Tested offline and in the
+  server's own tests, not yet on a public server. Guide:
+  [Outbound HTTP](https://github.com/PlaySixM/docs/blob/main/developers/http.md).
+- **Crime and combat (`gameplay.toml [combat]`).** On in the `freeroam`, `online` and `roleplay`
+  modes: the server decides hits between players (damage on, nobody invincible), the shared wanted
+  level is on, and after every teleport, respawn or join the player is healed and protected for 15
+  seconds (`teleport_protection_s`). Resource events `sixm.combat.hit` and `sixm.wanted.changed`;
+  `player.died` names the `killer`, `player.respawned` carries `protected_ms`.
+- **Lua:** `msix.players.status` carries `voice` (`on`, `off`, `talking`) when the server runs
+  proximity voice; `msix.looks.people` and `msix.looks.expect` (permission `sixm.looks`) for the
+  character creator's looks.
+- **`online.activities`:** `finish` takes a per-player `cash` and `rp` share (the instance caps
+  still apply), the new `start(instance_id)` export starts a lobby that has enough players, and
+  `create` takes `start_when_full = false` to keep a full lobby waiting for it.
+
+### Upgrade notes
+
+- Running servers update themselves: the Linux service within the hour while nobody is playing;
+  Windows, the plain archive and Pterodactyl at the next start. Each update keeps the previous
+  version and a backup of `sixm-data/state`.
+- To get the egg's Registration fields, load the new egg over the old one (Admin > Nests > the
+  SixM egg > Update Egg, then select the file). Servers keep working without it.
+
+### Known limits
+
+- The Docker image and the Windows hosting kit are not published yet: use the zip, the installer
+  or the egg.
+- ARM servers are not supported.
+
 ## 0.2.38 (December 2026)
 
 The first release of the SixM server artifacts on downloads.sixm.win and in this repository's

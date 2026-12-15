@@ -7,8 +7,8 @@ launcher. The server needs no game, GPU or launcher, and runs on x64 Linux and W
 
 This repository is for server hosts. It holds the Linux installer, the Pterodactyl egg and the
 release notes, and each [release](https://github.com/PlaySixM/server/releases) carries the server
-archives. The server's source code is not public. The current version is **0.2.38**
-([changelog](CHANGELOG.md)).
+archives. The server's source code is not public. The current version is **0.2.40**
+([changelog](CHANGELOG.md), [release notes](RELEASE_NOTES_0.2.40.md)).
 
 ## Install
 
@@ -32,14 +32,14 @@ curl -fsSL https://downloads.sixm.win/server/install.sh | sudo bash -s -- \
 ```
 
 `--description`, `--address`, `--public-address` (behind NAT), `--no-firewall` and
-`--no-auto-update` are the others. `SIXM_VERSION=0.2.38` before `bash` installs one exact version.
+`--no-auto-update` are the others. `SIXM_VERSION=0.2.40` before `bash` installs one exact version.
 Afterwards the `sixm` command manages the server: `sixm status`, `sixm join`, `sixm logs -f`,
 `sudo sixm cmd players`, `sudo sixm set name "..."`, `sudo sixm update`.
 [Linux guide](https://github.com/PlaySixM/docs/blob/main/hosting/linux.md).
 
 ### Windows
 
-1. Download `sixm-server-0.2.38-windows-x64.zip` from the
+1. Download `sixm-server-0.2.40-windows-x64.zip` from the
    [releases](https://github.com/PlaySixM/server/releases) or
    https://downloads.sixm.win/server/ and check it against its `.sha256` file.
 2. Extract it, for example to `C:\SixM\`.
@@ -87,6 +87,30 @@ Then join your server and make yourself the owner: type `operator set YourName o
 server console (`sudo sixm cmd operator set YourName owner` on a Linux install).
 [Operators](https://github.com/PlaySixM/docs/blob/main/hosting/operators.md) explains the roles.
 
+## Listed in the launcher
+
+Players can always add a server with its join block. To appear in the launcher's server list,
+register the server on https://sixm.win/developers (**Create a server**, Directory visibility:
+Public) and save the registration ID and key on the host. From 0.2.40 the server sends sixm.win a
+heartbeat itself; nothing else needs to be installed.
+
+| Install | Save the registration | Check every step |
+|---|---|---|
+| Linux installer | `sudo sixm register` | `sudo sixm doctor` |
+| Archive on Linux | `./start.sh --register --configure` | `./doctor.sh` |
+| Windows | double-click `register.cmd` | double-click `doctor.cmd` |
+| Pterodactyl | the egg's **Registration ID** and **Registration Key**, then Restart | the console after each start |
+
+The installer can do it in one go, with the key in the environment (never on the command line):
+
+```sh
+curl -fsSL https://downloads.sixm.win/server/install.sh | sudo SIXM_REGISTRATION_KEY=sm1_... bash -s -- --registration srv_...
+```
+
+The doctor ends with numbered next steps.
+[Registration](https://github.com/PlaySixM/docs/blob/main/hosting/registration.md) explains
+"unverified" and "not listed".
+
 ## Ports and firewall
 
 | Port | Protocol | Who needs it |
@@ -126,15 +150,16 @@ server installed with an older egg (SixM 0.2.37 and older) needs the new egg and
 
 ## Verify a download
 
-Each release lists the SHA-256 of every file ([0.2.38](RELEASE_NOTES_0.2.38.md)). Every archive
+Each release lists the SHA-256 of every file ([0.2.40](RELEASE_NOTES_0.2.40.md),
+[0.2.38](RELEASE_NOTES_0.2.38.md)). Every archive
 also carries `SHA256SUMS`, a checksum of each file in it.
 
 ```sh
-sha256sum -c sixm-server-0.2.38-linux-x64.tar.gz.sha256
+sha256sum -c sixm-server-0.2.40-linux-x64.tar.gz.sha256
 ```
 
 ```powershell
-(Get-FileHash .\sixm-server-0.2.38-windows-x64.zip -Algorithm SHA256).Hash
+(Get-FileHash .\sixm-server-0.2.40-windows-x64.zip -Algorithm SHA256).Hash
 ```
 
 ## Support

@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 const root = new URL("../", import.meta.url);
 const read = name => readFile(new URL(name, root));
 const sha256 = buf => createHash("sha256").update(buf).digest("hex");
-const notes = async () => (await read("RELEASE_NOTES_0.2.38.md")).toString("utf8");
+const notes = async () => (await read("RELEASE_NOTES_0.2.40.md")).toString("utf8");
 const row = (text, file) => text.split("\n").find(l => l.startsWith("| `" + file + "`"));
 test("install.sh and the egg match the release notes byte for byte", async () => {
   const text = await notes();
@@ -25,7 +25,7 @@ test("the egg is a PTDL_v2 egg that installs and updates the Linux artifact", as
   const egg = JSON.parse((await read("pterodactyl/egg-sixm.json")).toString("utf8"));
   assert.equal(egg.meta.version, "PTDL_v2");
   const vars = egg.variables.map(v => v.env_variable);
-  for (const v of ["SERVER_NAME", "MAX_PLAYERS", "SIXM_AUTO_UPDATE", "SIXM_VERSION", "DOWNLOAD_URL"]) assert.ok(vars.includes(v), v);
+  for (const v of ["SERVER_NAME", "MAX_PLAYERS", "SIXM_AUTO_UPDATE", "SIXM_REGISTRATION_ID", "SIXM_REGISTRATION_KEY", "SIXM_VERSION", "DOWNLOAD_URL"]) assert.ok(vars.includes(v), v);
   assert.match(egg.startup, /^\.\/sixm-server\/start\.sh /);
   assert.match(egg.scripts.installation.script, /sha256sum --quiet -c SHA256SUMS/);
 });
