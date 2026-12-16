@@ -34,8 +34,8 @@ and the egg, which are identical copies.
 | `sixm-server-0.2.42-windows-x64.zip` | 7436016 | `3cec6c792370e50217087e99949ce5863a2710acbba6d93283a49dbc8064e0f4` |
 | `sixm-server-0.2.42-windows-x64.zip.sha256` | 101 | `a5b7183851256e9b61c68db2378b291791e7312f61dea04f58733fa11233aa1d` |
 | `SHA256SUMS` | 203 | `9eb8a576d332c33cecec8ff9a83e3c1d5ccaa409baed47c289db7b10c53ec907` |
-| `install.sh` | 3360 | `2e314de9b2ecf3d95ada65ff8d5cbbfccb8163336797e66d9ab92fc60fedd7d5` |
-| `egg-sixm.json` (this repository's `pterodactyl/egg-sixm.json`) | 7637 | `c3759942fd2d00a184778ef93eb74f2645e76c121ee8c3e68474ec7c3db007d0` |
+| `install.sh` | 4269 | `2e0df6382953b5c73e8222e7ff3f6ae05f2dc0069ebd76260dcc2b4b07482495` |
+| `egg-sixm.json` (this repository's `pterodactyl/egg-sixm.json`) | 8617 | `4269826ea2ad0f6119932586c07c17c4c1f4620a3fed8f019bd544c744f6e486` |
 
 `SHA256SUMS` lists the two archives. Each archive also carries its own `SHA256SUMS` of every file
 inside it, which the installer, the egg and the update check verify.
