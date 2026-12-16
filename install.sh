@@ -36,7 +36,7 @@ fi
 fetch() { curl -fsSL --proto '=https,file' --retry 2 --connect-timeout 10 "$@"; }
 VERSION=${SIXM_VERSION:-latest}
 if [ "$VERSION" = latest ]; then VERSION=$(fetch "$BASE/latest.txt" | tr -d '[:space:]') || die "could not reach $BASE"; fi
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || die "no valid version at $BASE/latest.txt"
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?(-[0-9A-Za-z.]+)?$ ]] || die "no valid version at $BASE/latest.txt"
 NAME=sixm-server-$VERSION-linux-x64
 TMP=$(mktemp -d /tmp/sixm-install-XXXXXX)
 trap 'rm -rf "$TMP"' EXIT

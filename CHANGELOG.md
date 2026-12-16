@@ -3,6 +3,58 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.42 (December 2026)
+
+0.2.41 servers update to 0.2.42 by themselves. 0.2.42 also contains the 0.2.41 hotfixes (0.2.41.1
+to 0.2.41.7) the official server received. Players need the 0.2.42 launcher for the new pool prompt,
+race grid and loot; older clients still join.
+
+### Hosting
+
+- **Your data folder keeps its resources.** An update replaces the server program, not `sixm-data`.
+  Copy `online.activities`, `online.homes`, `online.pool` and `online.races` from the new server's
+  `presets/freeroam/resources/` into `sixm-data/resources/` (keep your own `config.toml` edits), add
+  `"store"` to the `online.homes` grant in `gameplay.toml`, and set
+  `[resource_config."online.races"] vehicles_enabled = true` for vehicle races. A new install gets
+  all of it.
+- **Hotfix numbers.** Server versions may now carry a fourth number (`0.2.42.1`). The installer,
+  the start scripts and the new egg accept them; import the new egg on Pterodactyl.
+- **`--fast-motion-mps <10-60>`** (default 60): a 0.2.42 player the game moves faster than 10 m/s
+  (a car the server did not spawn, a long fall) is followed smoothly instead of jumping every 3 s.
+- **`--join-wait-ms <1000-600000>`** (default 120000): a client that joined may stay silent this
+  long before its first message, so a player whose game loads slowly is not dropped. Connections
+  that never say hello still close after 5 s.
+- **Operators (from the 0.2.41 hotfixes):** `restart notice <minutes> [reason]` and `restart
+  reason`, a closing notice to every player when the server stops, `operator-commands.txt` for
+  servers without a console, `sudo sixm announce`, `sudo sixm restart --in N`, `sudo sixm update
+  --in N`, `min_client_version` / `--min-client-version`, `--snapshot-hz`, and the log lines
+  `player_relocated`, `vehicle_relocated`, `vehicle_spawned`, `net_stats`.
+- **Tested:** the Windows zip and the Linux tarball (fresh start, and auto-update from a test
+  version and from the published 0.2.41), the Linux installer on Ubuntu 24.04 with systemd and ufw
+  (and a 0.2.41 installer host updating itself), the new and the published egg in Pterodactyl's
+  installer and runtime images.
+
+### Server and resources
+
+- **NPC loot (`[combat.loot]`).** Cash a player picks up from an NPC they killed becomes SixM cash,
+  up to 2000 a pickup, 10000 an hour and 50000 a day by default, counted in the economy ledger. On
+  wherever `[combat]` is on; `[combat.loot] enabled = false` turns it off. Log lines `npc_loot` and
+  `npc_loot_reset`.
+- **Pool.** A prompt at every known table, auto-start when two free players stand at the same table
+  (`/pool no` declines), and doors into pool halls players could not walk into, surveyed in game
+  with `/pool survey` (`online.pool` 1.1.0).
+- **Apartments.** The insides are the current game build's own safehouses; surveyors confirm them
+  with `/home survey`, kept in the store (`online.homes` 1.4.0 needs the `store` grant). Until then
+  players use the street door.
+- **Races.** Six routes run with the flow of traffic, a start gate and a starting grid
+  (`start_grid`), and vehicle races on in the `online` mode and the preset.
+- **Vehicles (from the 0.2.41 hotfixes).** No speed refusals; a jump is a relocation, in races and
+  missions too; spawned cars outlive their spawner; aircraft stream as aircraft (`metadata.air`).
+- **Developers.** `online.activities` 1.3.0 export `activity_of`; events `online.pool.near`,
+  `online.pool_door`, `online.race.grid`. See the
+  [developer upgrade notes](https://github.com/PlaySixM/docs/blob/main/developers/upgrading.md).
+- **Fixes.** The player count includes players who are dead or respawning.
+
 ## 0.2.40 (December 2026)
 
 0.2.39 was never published for servers, so 0.2.40 contains everything since 0.2.38.
