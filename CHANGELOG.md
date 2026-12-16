@@ -43,9 +43,9 @@ race grid and loot; older clients still join.
 - **Pool.** A prompt at every known table, auto-start when two free players stand at the same table
   (`/pool no` declines), and doors into pool halls players could not walk into, surveyed in game
   with `/pool survey` (`online.pool` 1.1.0).
-- **Apartments.** The insides are the current game build's own safehouses; surveyors confirm them
-  with `/home survey`, kept in the store (`online.homes` 1.4.0 needs the `store` grant). Until then
-  players use the street door.
+- **Apartments.** The insides are the current game build's own safehouses. The Y Hotel suite is
+  measured, so Rico Huxley and Banner can be entered; the other insides wait for `/home survey`
+  (kept in the store: `online.homes` 1.4.0 needs the `store` grant).
 - **Races.** Six routes run with the flow of traffic, a start gate and a starting grid
   (`start_grid`), and vehicle races on in the `online` mode and the preset.
 - **Vehicles (from the 0.2.41 hotfixes).** No speed refusals; a jump is a relocation, in races and

@@ -21,7 +21,7 @@ curl -fsSL https://downloads.sixm.win/server/install.sh | sudo bash
 
 ## Assets to attach
 
-Attach exactly these files. The archives, their `.sha256` files, the installer and the egg are
+Attach exactly these files (built from SixM `a0e7c83`, MSix `02c253a`). The archives, their `.sha256` files, the installer and the egg are
 byte for byte as published on `https://downloads.sixm.win/server/0.2.42/` (the installer and the
 egg at `https://downloads.sixm.win/server/`). `SHA256SUMS` is attached to the GitHub release only;
 it is not on downloads.sixm.win. None of them is committed to this repository except `install.sh`
@@ -29,11 +29,11 @@ and the egg, which are identical copies.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `sixm-server-0.2.42-linux-x64.tar.gz` | 4549042 | `d4390d9606c8559e5aea5613fd8a4d491ab01ffe05a4e262c7a535490f59e5c4` |
-| `sixm-server-0.2.42-linux-x64.tar.gz.sha256` | 102 | `3780dcffbd7eec6fec0db01853aa2dcc3c42ceb936e1bbe4642e4794d69229e5` |
-| `sixm-server-0.2.42-windows-x64.zip` | 7435401 | `1d7abae66a15edde1d3cb5affb6f9ca9dbd5bb17a8373122dbb6c3e03d7d6357` |
-| `sixm-server-0.2.42-windows-x64.zip.sha256` | 101 | `314e774fc3fb377ee045e12ee034f2b7e9837449a1b165fc7211c4e1f9085d75` |
-| `SHA256SUMS` | 203 | `8d97069f508ece453e2b8849a6ec62d7f487513ef424db4521cbae9febd6709d` |
+| `sixm-server-0.2.42-linux-x64.tar.gz` | 4549982 | `fc282d11bf263ab7f0b7f9b126d13d71104c2e367dc1849eabea9d2893e02420` |
+| `sixm-server-0.2.42-linux-x64.tar.gz.sha256` | 102 | `f94f5fd3fcf8b169c13b74117297722a718994b9baf636f2c97cb3561a884dd6` |
+| `sixm-server-0.2.42-windows-x64.zip` | 7436016 | `3cec6c792370e50217087e99949ce5863a2710acbba6d93283a49dbc8064e0f4` |
+| `sixm-server-0.2.42-windows-x64.zip.sha256` | 101 | `a5b7183851256e9b61c68db2378b291791e7312f61dea04f58733fa11233aa1d` |
+| `SHA256SUMS` | 203 | `9eb8a576d332c33cecec8ff9a83e3c1d5ccaa409baed47c289db7b10c53ec907` |
 | `install.sh` | 3360 | `2e314de9b2ecf3d95ada65ff8d5cbbfccb8163336797e66d9ab92fc60fedd7d5` |
 | `egg-sixm.json` (this repository's `pterodactyl/egg-sixm.json`) | 7637 | `c3759942fd2d00a184778ef93eb74f2645e76c121ee8c3e68474ec7c3db007d0` |
 
