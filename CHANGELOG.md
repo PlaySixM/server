@@ -3,6 +3,57 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.43 (December 2026, not released yet)
+
+0.2.42 servers update to 0.2.43 by themselves. Players need the 0.2.43 launcher for the new
+features; older clients still join. Parts marked Experimental pass their tests but have not been
+played in game yet. Details: [Upgrading to 0.2.43](https://github.com/PlaySixM/docs/blob/main/developers/upgrading.md#from-0242-to-0243).
+
+### Hosting
+
+- **Community servers no longer refuse every login when the account service is unreachable.** They
+  admit a login on its verified join token and log `login_unchecked`
+  (`[auth] online_status_unavailable = "admit"`, the community default; `"refuse"` keeps the old
+  behaviour). Players see why a login was refused (`SIXM-AUTH-1006`, `SIXM-AUTH-1007`).
+- **The doctor checks the account service** from the server's machine and reads the running
+  server's `sixm-data/state/account-status.json`; log line `account_check`.
+- **Your data folder keeps its resources.** Copy `online.activities`, `online.chat`,
+  `online.garage`, `online.homes`, `online.progression` and `online.races`, and the new
+  `online.property`, `online.furniture`, `online.bank`, `online.street`, `online.jobs.taxi` and
+  `online.robberies`, from `presets/freeroam/resources/` into `sixm-data/resources/`, and add
+  their grants and player commands. A new install gets all of it.
+- The installer and the egg are unchanged.
+
+### Breaking changes
+
+- **Races** are joined on purpose (`/race join`, F8 > Online > Races, or stopping 5 s in a start's
+  circle), need two racers, each in their own car, and place everyone on a grid held until GO.
+- **The game's pocket cash** is kept in step with SixM cash both ways in the online preset
+  (`[economy] game_wallet = "sync"`; Experimental). `"off"` keeps the old behaviour.
+- **PvP protection** is on wherever `[combat]` is: each player may switch it on in F8 > Online
+  (`[combat] pvp_protection = false` removes it).
+- **`online.activities` 1.4.0** needs the `store` grant.
+
+### Server and resources
+
+- **Homes, garages and money** (Experimental): homes for sale (`/homes`), a garage of several
+  cars, furniture (`/furnish`), staff money (`/money-give`); on in the online preset, one block away
+  in any other mode.
+- **F8 menu policy:** `[menu]` decides who may open the menu and which features work; resources
+  change it per player (`msix.menu.*`).
+- **Street races and a taxi job** (Experimental), with bets and rides held in escrow by
+  `online.activities`.
+- **Shared world** (Experimental, off by default): `[population]` pedestrians, traffic and parked
+  cars, `[population.police]`, `[[population.sites]]` and `msix.npcs`; weapon sync (`[weapons]`)
+  and one paint per car for every 0.2.43 player; shared robberies (`online.robberies`, off).
+- **`[world] open_places`**: every player's game opens the same places (on in the preset).
+- **`[presence]`**: `enabled = false` keeps your server off players' Discord status.
+- **Chat** in any language: long messages are cut by characters, never inside one.
+- **Developers:** `msix.menu.get_policy` / `set_policy`, `msix.players.game_wallet`,
+  `msix.combat.raise_wanted`, `msix.npcs.*`; events `sixm.menu.blocked`, `sixm.wallet.rise`. See
+  the [SDK](https://github.com/PlaySixM/sdk) and the new
+  [Frameworks](https://github.com/PlaySixM/docs/blob/main/developers/frameworks.md) guide.
+
 ## 0.2.42 (December 2026)
 
 0.2.41 servers update to 0.2.42 by themselves. 0.2.42 also contains the 0.2.41 hotfixes (0.2.41.1
