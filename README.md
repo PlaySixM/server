@@ -180,5 +180,5 @@ sha256sum -c sixm-server-0.2.42-linux-x64.tar.gz.sha256
 
 ## Licence
 
-See [LICENSE](LICENSE). The server binaries are provided under the terms in each download's
-`README.md` and `notices/` folder.
+The files in this repository are published under the [SixM Community License](LICENSE): free to use, change and share for SixM, not for other platforms. The server binaries are provided under the terms in each download's
+`README.md` and `notices/` folder. The SixM name and logo are for the official project ([TRADEMARK.md](TRADEMARK.md)); contributions follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [CLA](CLA.md).
