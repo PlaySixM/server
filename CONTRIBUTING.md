@@ -1,9 +1,89 @@
-# Contributing to SixM server
+# Contributing to SixM server hosting
 
-Start with a small reproducible issue: the server version (`VERSION` in the server folder, or `sixm status`), the platform and how you installed it, what you expected and the redacted console output. Use synthetic identifiers and documentation addresses (203.0.113.x) in examples.
+Thank you for helping. We welcome pull requests that make SixM better for players, server owners
+and developers. Everything here exists to build on SixM, so every change must keep working with
+SixM. The [general guidelines](https://github.com/PlaySixM/.github/blob/main/CONTRIBUTING.md)
+apply too.
 
-`install.sh` and `pterodactyl/egg-sixm.json` are copies of the files published on downloads.sixm.win with each release. Changes to them are made in the release process and copied here, so a pull request that edits them is taken as a proposal: describe the problem, the change and how you verified it. The server's source code is not public.
+## What we accept
 
-Submit only original material you control or material with documented compatible distribution rights. Game files, binaries and private user data are excluded. Maintainers review installer, update and security changes before merge. This repository does not have a licence yet (see [LICENSE](LICENSE)); until it does, pull requests are reviewed as proposals.
+- Fixes to the hosting documentation and release notes.
+- Proposals for `install.sh` and the Pterodactyl egg. They are copies of the files published on downloads.sixm.win with each release, so we make the change in the release process and copy it here: describe the problem, the change and how you verified it.
+- Hosting guides for panels and platforms many people use.
 
-For help running a server, use the [hosting help](https://github.com/PlaySixM/server/issues/new?template=hosting-help.yml) form. The [general guidelines](https://github.com/PlaySixM/.github/blob/main/CONTRIBUTING.md) apply.
+## What we do not accept
+
+- Changes that make this work without SixM, port it to another multiplayer platform, or support a
+  different or competing platform or network.
+- Changes that remove, disable or get around SixM account sign-in, licensing, entitlement or
+  update-signature checks.
+- Game files, extracted game assets, leaked material, binaries or code you do not have the right to
+  share, including code under a licence that does not allow it.
+- Keys, tokens, passwords, `sixm-data/state`, logs with account ids, or anything from a real player.
+- Large rewrites, renames or new dependencies nobody asked for. Open an issue first.
+- Security problems as public issues or pull requests. See [Security](#security).
+
+The server's source code is not public. Report server bugs as issues with the server version
+(`VERSION` in the server folder, or `sixm status`), the platform and how you installed it, what you
+expected and the redacted console output. For help running a server, use the
+[hosting help](https://github.com/PlaySixM/server/issues/new?template=hosting-help.yml) form.
+
+## How to contribute
+
+1. For anything bigger than a small fix, open an issue (or a
+   [discussion](https://github.com/PlaySixM/docs/discussions)) first, so nobody does the same work
+   twice and we can agree it fits.
+2. Fork this repository and create a branch from `main` with a short name, for example
+   `fix/timer-cancel`.
+3. Make one change per pull request, with a test where the repository has tests.
+4. Run the checks below. They must pass.
+5. Open a pull request against `main` and fill in the template: what changed, how you checked it,
+   and what you verified on a real server or in game.
+6. Sign the [Contributor License Agreement](CLA.md) when the CLA check asks you to, by replying with
+   the comment it shows. You do this once per repository.
+
+## Check your change
+
+With Node.js 20 or newer:
+
+```sh
+node --test test/*.test.mjs
+bash -n install.sh
+```
+
+## Style
+
+POSIX shell that also runs under `bash -n` for `install.sh`. Short sentences in the present tense for documentation. Use documentation addresses (203.0.113.x) in examples.
+
+Write short imperative commit subjects ("Fix the timer cancel test"), with a body when the reason
+is not obvious. Use made-up identifiers in examples (`acme.taxi`, `s1`, `Ada`) and documentation
+addresses (`203.0.113.x`, `192.0.2.x`).
+
+## Review
+
+- GitHub runs the checks on every pull request. A pull request from a fork runs with read-only
+  access and no secrets. A maintainer approves the first run for a new contributor.
+- The CLA check must pass, so every author must have signed.
+- A maintainer (see `.github/CODEOWNERS`) reviews every pull request, may ask for changes, and
+  decides whether it fits SixM. We try to reply within a week.
+- Only maintainers merge, by squash or rebase. You do not need to tidy your history.
+- A merged change ships with the next release that includes this repository.
+
+## Licence, CLA and the SixM name
+
+This repository is published under the [SixM Community License](LICENSE): you may use, change and
+share it for anything to do with SixM, but not for a different or competing platform.
+
+Contributions are accepted under the [SixM Contributor License Agreement](CLA.md). You keep the
+copyright in your work and give SixM a broad licence to use it, including the right to change the
+licence later. The SixM name and logos are for the official project only; see
+[TRADEMARK.md](TRADEMARK.md).
+
+## Security
+
+Do not report security problems in public. Use
+[private vulnerability reporting](https://github.com/PlaySixM/server/security/advisories/new) or
+email sixmsupport@gmail.com. See [SECURITY.md](SECURITY.md).
+
+By taking part you agree to the
+[code of conduct](https://github.com/PlaySixM/.github/blob/main/CODE_OF_CONDUCT.md).
