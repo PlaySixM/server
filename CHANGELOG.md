@@ -3,7 +3,7 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
-## 0.2.43 (December 2026, not released yet)
+## 0.2.43 (December 2026)
 
 0.2.42 servers update to 0.2.43 by themselves. Players need the 0.2.43 launcher for the new
 features; older clients still join. Parts marked Experimental pass their tests but have not been
