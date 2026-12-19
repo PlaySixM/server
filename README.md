@@ -7,8 +7,8 @@ launcher. The server needs no game, GPU or launcher, and runs on x64 Linux and W
 
 This repository is for server hosts. It holds the Linux installer, the Pterodactyl egg and the
 release notes, and each [release](https://github.com/PlaySixM/server/releases) carries the server
-archives. The server's source code is not public. The current version is **0.2.43**
-([changelog](CHANGELOG.md), [release notes](RELEASE_NOTES_0.2.43.md)).
+archives. The server's source code is not public. The current version is **0.2.43.1**
+([changelog](CHANGELOG.md), [release notes](RELEASE_NOTES_0.2.43.1.md)).
 
 ## Install
 
@@ -32,14 +32,14 @@ curl -fsSL https://downloads.sixm.win/server/install.sh | sudo bash -s -- \
 ```
 
 `--description`, `--address`, `--public-address` (behind NAT), `--no-firewall` and
-`--no-auto-update` are the others. `SIXM_VERSION=0.2.43` before `bash` installs one exact version.
+`--no-auto-update` are the others. `SIXM_VERSION=0.2.43.1` before `bash` installs one exact version.
 Afterwards the `sixm` command manages the server: `sixm status`, `sixm join`, `sixm logs -f`,
 `sudo sixm cmd players`, `sudo sixm set name "..."`, `sudo sixm update`.
 [Linux guide](https://github.com/PlaySixM/docs/blob/main/hosting/linux.md).
 
 ### Windows
 
-1. Download `sixm-server-0.2.43-windows-x64.zip` from the
+1. Download `sixm-server-0.2.43.1-windows-x64.zip` from the
    [releases](https://github.com/PlaySixM/server/releases) or
    https://downloads.sixm.win/server/ and check it against its `.sha256` file.
 2. Extract it, for example to `C:\SixM\`.
@@ -148,7 +148,10 @@ fails, the current version starts. `SIXM_VERSION=<version>` stays on one version
 server installed with an older egg (SixM 0.2.37 and older) needs the new egg and one
 **Reinstall** to update itself.
 
-A 0.2.42 server updates to 0.2.43 by itself. 0.2.43 has breaking changes (races are joined on
+For an upgrade from 0.2.43 to 0.2.43.1, keep your existing world folder. No resource migration is required.
+See [the developer guide](https://github.com/PlaySixM/docs/blob/main/developers/first-resource.md) for setup and reload commands.
+
+If you are upgrading from 0.2.42 or earlier, the following 0.2.43 changes also apply. 0.2.43 has breaking changes (races are joined on
 purpose with at least two racers, the online preset keeps the game's pocket cash in step with SixM
 cash, PvP protection is a player's switch) and new resources (homes for sale, garages, furniture,
 staff money, street races, a taxi job, shared robberies): copy them from the new server's
@@ -164,7 +167,7 @@ over the old one on Pterodactyl, since older eggs refuse such a version on an in
 
 ## Verify a download
 
-Each release lists the SHA-256 of every file ([0.2.43](RELEASE_NOTES_0.2.43.md), [0.2.42](RELEASE_NOTES_0.2.42.md),
+Each release lists the SHA-256 of every file ([0.2.43.1](RELEASE_NOTES_0.2.43.1.md), [0.2.43](RELEASE_NOTES_0.2.43.md), [0.2.42](RELEASE_NOTES_0.2.42.md),
 [0.2.40](RELEASE_NOTES_0.2.40.md), [0.2.38](RELEASE_NOTES_0.2.38.md)). Every archive
 also carries `SHA256SUMS`, a checksum of each file in it.
 

@@ -3,6 +3,14 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.43.1 (19 December 2026)
+
+- Use `--init-config --data <empty-folder>` for a private configuration and `--print-config --data <world-folder>` to inspect effective settings.
+- The offline resource check now reports inactive resources, missing dependencies and page configuration errors.
+- `resource watch on` detects renamed files and same-size edits with changed timestamps, even when a different file has a newer timestamp. It checks up to 2,000 files per resource.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.43.1.md)
+
 ## 0.2.43 (December 2026)
 
 0.2.42 servers update to 0.2.43 by themselves. Players need the 0.2.43 launcher for the new
