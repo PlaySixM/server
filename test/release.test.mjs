@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 const root = new URL("../", import.meta.url);
 const read = name => readFile(new URL(name, root));
 const sha256 = buf => createHash("sha256").update(buf).digest("hex");
-const notes = async () => (await read("RELEASE_NOTES_0.2.43.1.md")).toString("utf8");
+const notes = async () => (await read("RELEASE_NOTES_0.2.44.md")).toString("utf8");
 const row = (text, file) => text.split("\n").find(l => l.startsWith("| `" + file + "`"));
 test("install.sh and the egg match the release notes byte for byte", async () => {
   const text = await notes();
