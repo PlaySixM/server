@@ -3,6 +3,23 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.46 (24 December 2026)
+
+- SixM's own resources update themselves when nobody edited them.
+- Press-E prompts (`msix.interact`), messages with replies, animations and shop people for Lua resources.
+- Six new resources: businesses, a city page, a courier job, messages, texts and the street trade.
+- Snow, with winter clothes for the people on the street.
+- `mode = "roleplay"` starts a roleplay server.
+- Add `"sixm.interact"` to the grants of `online.property`, `online.races` and `online.street` after the update.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.46.md)
+
+## 0.2.44 (20 December 2026)
+
+- Optional Roleplay resources in the server archive.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.44.md)
+
 ## 0.2.43.1 (19 December 2026)
 
 - Use `--init-config --data <empty-folder>` for a private configuration and `--print-config --data <world-folder>` to inspect effective settings.
