@@ -7,10 +7,8 @@ resources, characters, money, homes and the TLS identity. Back up the data direc
 
 Does your `gameplay.toml` have lines for these under `[grants]`? Then add one permission to each and restart:
 
-| Line | Add |
-| --- | --- |
-| `online.races`, `online.street`, `online.jobs.taxi` | `"sixm.npcs"` |
-| `online.missions` | `"sixm.interact"` |
+- `"sixm.npcs"` to `online.races`, `online.street` and `online.jobs.taxi`
+- `"sixm.interact"` to `online.missions`
 
 Until then these four stay at their 0.2.46 version, and `online.city` waits for the taxi job. The log names each one.
 [Upgrading](https://sixm.win/docs/upgrading) has the four lines to copy. A `gameplay.toml` that only says
