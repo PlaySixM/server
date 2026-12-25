@@ -45,10 +45,10 @@ Until then these four stay at their 0.2.46 version, and `online.city` waits for 
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `sixm-server-0.2.47-linux-x64.tar.gz` | TO FILL | TO FILL |
-| `sixm-server-0.2.47-linux-x64.tar.gz.sha256` | TO FILL | TO FILL |
-| `sixm-server-0.2.47-windows-x64.zip` | TO FILL | TO FILL |
-| `sixm-server-0.2.47-windows-x64.zip.sha256` | TO FILL | TO FILL |
-| `install.sh` | TO FILL | TO FILL |
-| `egg-sixm.json` | TO FILL | TO FILL |
-| `SHA256SUMS` | TO FILL | TO FILL |
+| `sixm-server-0.2.47-linux-x64.tar.gz` | 6316257 | `24ac01907119dfa75ffaf677638ac4a1f94fd6553c0ec9ee6ed6155397ca7e42` |
+| `sixm-server-0.2.47-linux-x64.tar.gz.sha256` | 102 | `d40b30d5ed4d65bfa9adc5bb4ed248fea1fed953f94076160e7cbdc2ca8ef667` |
+| `sixm-server-0.2.47-windows-x64.zip` | 9092966 | `1a5e7b281832932c3296c2862dac9b1efb0262447b89bbd315b0d025ddfcef08` |
+| `sixm-server-0.2.47-windows-x64.zip.sha256` | 101 | `e5ec61de4339b0faeea9c37e1cf91a51339b3ed910ebc815715ef3000fd6a069` |
+| `install.sh` | 3360 | `2e314de9b2ecf3d95ada65ff8d5cbbfccb8163336797e66d9ab92fc60fedd7d5` |
+| `egg-sixm.json` | 7604 | `d7053e22c9a4faa5866f5635e9b58821cfc202daf28eac4b85f70206b93bee2d` |
+| `SHA256SUMS` | 203 | `5b8a8d1e844bcdb17963d4467959c28c52d9b7c0c040819477add3c42fc8022f` |
