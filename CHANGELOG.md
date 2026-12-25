@@ -3,6 +3,17 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.47 (25 December 2026)
+
+- Add one permission to the grants of `online.races`, `online.street`, `online.jobs.taxi` and `online.missions` after the update.
+- `mode = "heroes"`: a superhero server. Off unless you choose it.
+- `[hoverbike]`: a flying bike with rockets. Off unless you switch it on.
+- The map in the game has an Online tab with an icon for every kind of place.
+- Races have a limit on prize money. A payment that is cut off is finished later, once.
+- `script_time_per_call_ms` counts processor time, so a slow disk no longer stops a script.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.47.md)
+
 ## 0.2.46 (24 December 2026)
 
 - SixM's own resources update themselves when nobody edited them.
