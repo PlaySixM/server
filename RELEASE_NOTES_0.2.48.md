@@ -37,6 +37,14 @@ Did you edit this resource? Set `target_slack_m = 60.0` in its `config.toml` and
   leaves one out.
 - The hoverbike has a model of our own without wheels. Players need SixM 0.2.48 to see it [untested in the game].
 
+## In development
+
+- `mode = "arcade"`: SixM Arcade, a lobby with 30 minigames for up to 12 players each, with AI players in the free places
+  ([how to](https://sixm.win/docs/arcade)). [untested]: nobody has played it in the game yet.
+- A server without a server mode in `gameplay.toml` names `arcade.core` once in the log (`resources_new`). You do not have to
+  do anything.
+- `msix.arena` lets a resource make minigames of its own. Off unless `[arena] enabled = true`.
+
 ## Known issues
 
 - With `on_death = "downed"` (roleplay) the game's own Wasted screen still shows after a fall.

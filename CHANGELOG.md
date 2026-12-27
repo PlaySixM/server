@@ -11,6 +11,7 @@ Server-facing changes in each SixM server release. Player-facing changes are in 
 - People on the street are made where nobody looks, and a crowd no longer grows for hours.
 - Much less work for the server with many people and cars on the street.
 - The server adds the commands of `mode = "heroes"` to the list that setup wrote.
+- In development: `mode = "arcade"`, a server with 30 minigames. Never played in the game yet. Off unless you choose it.
 
 [Checksums and upgrade instructions](RELEASE_NOTES_0.2.48.md)
 
