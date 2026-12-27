@@ -35,12 +35,12 @@ Did you edit this resource? Set `target_slack_m = 60.0` in its `config.toml` and
 - People and cars on the street look only at what is near them. A busy server has much less to do.
 - `mode = "heroes"`: the server adds `hero` and `heroes` to the list of commands that setup wrote. `"allowed-" = ["hero"]`
   leaves one out.
-- The hoverbike has a model of our own without wheels. Players need SixM 0.2.48 to see it [untested in the game].
+- The hoverbike has a model of our own without wheels. Players need SixM 0.2.48 to see it.
 
 ## In development
 
 - `mode = "arcade"`: SixM Arcade, a lobby with 30 minigames for up to 12 players each, with AI players in the free places
-  ([how to](https://sixm.win/docs/arcade)). [untested]: nobody has played it in the game yet.
+  ([how to](https://sixm.win/docs/arcade)). We played all 30 minigames in the game with AI players; a match with several real players is [untested].
 - A server without a server mode in `gameplay.toml` names `arcade.core` once in the log (`resources_new`). You do not have to
   do anything.
 - `msix.arena` lets a resource make minigames of its own. Off unless `[arena] enabled = true`.
@@ -60,10 +60,10 @@ with it.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `sixm-server-0.2.48-linux-x64.tar.gz` | TO FILL | TO FILL |
-| `sixm-server-0.2.48-linux-x64.tar.gz.sha256` | TO FILL | TO FILL |
-| `sixm-server-0.2.48-windows-x64.zip` | TO FILL | TO FILL |
-| `sixm-server-0.2.48-windows-x64.zip.sha256` | TO FILL | TO FILL |
-| `install.sh` | TO FILL | TO FILL |
-| `egg-sixm.json` | TO FILL | TO FILL |
-| `SHA256SUMS` | TO FILL | TO FILL |
+| `sixm-server-0.2.48-linux-x64.tar.gz` | 6832833 | `93f7817be5c11fefd22e8ceafd3a1b07b84fb25039160d04ba5afbcc5d9b6c24` |
+| `sixm-server-0.2.48-linux-x64.tar.gz.sha256` | 102 | `c348ebc3a6c794aa7d60c5ec02f5bae7bce7a47e263325d33b31b0917d53d520` |
+| `sixm-server-0.2.48-windows-x64.zip` | 9555655 | `4f7173a29bd0f916ee9ab7d20dbbc414ca7bd9ea9412750df0ec92422df299b2` |
+| `sixm-server-0.2.48-windows-x64.zip.sha256` | 101 | `ff8c78ae31fd24b4c113ad52a8987e9688cd5d2faa0496abb5c9a3cdb3f507bb` |
+| `install.sh` | 3360 | `2e314de9b2ecf3d95ada65ff8d5cbbfccb8163336797e66d9ab92fc60fedd7d5` |
+| `egg-sixm.json` | 7604 | `d7053e22c9a4faa5866f5635e9b58821cfc202daf28eac4b85f70206b93bee2d` |
+| `SHA256SUMS` | 203 | `dbd12dac85a5fe95573893a63cdb12339fa99db1c51d498a49d00cb30c33a929` |
