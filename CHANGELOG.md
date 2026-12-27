@@ -3,6 +3,18 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.48 (27 December 2026)
+
+- Players have no mod menu unless the server gives it to them: add `mode = "everyone"` under `[menu]` in `gameplay.toml`.
+- `[menu] own_car = true` gives players only their own car. The modes `freeroam` and `heroes` set it.
+- `vehicles.freeroam`: a player goes straight to the driver's seat of an empty car and stays in. Set `target_slack_m = 60.0` in your own copy.
+- People on the street are made where nobody looks, and a crowd no longer grows for hours.
+- Much less work for the server with many people and cars on the street.
+- The server adds the commands of `mode = "heroes"` to the list that setup wrote.
+- In development: `mode = "arcade"`, a server with 30 minigames. Never played in the game yet. Off unless you choose it.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.48.md)
+
 ## 0.2.47 (25 December 2026)
 
 - Add one permission to the grants of `online.races`, `online.street`, `online.jobs.taxi` and `online.missions` after the update.
