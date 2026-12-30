@@ -3,6 +3,18 @@
 Server-facing changes in each SixM server release. Player-facing changes are in the
 [launcher releases](https://github.com/PlaySixM/launcher/releases).
 
+## 0.2.49 (30 December 2026)
+
+- Nothing to add after the update. The new parts have not been seen in the game yet.
+- A connection that sends nothing is closed after 30 seconds.
+- `mode = "heroes"` shows a game at most 16 people and 16 cars of the street, and allows six new powers.
+- Fixed: money that showed $0, a street that stood still when one game froze, and players who could not come back after a lost connection.
+- Character names in every alphabet.
+- New settings, off until you use them: `vehicle_keys`, `hide = ["status"]`, `[client.command_keys]`, `keep_out`, `drivers` and `[network] upnp`.
+- For roleplay servers: `roleplay.work` and `roleplay.radio`. For scripts: weapons, handcuffs, radio channels, calls and cars with a driver.
+
+[Checksums and upgrade instructions](RELEASE_NOTES_0.2.49.md)
+
 ## 0.2.48 (27 December 2026)
 
 - Players have no mod menu unless the server gives it to them: add `mode = "everyone"` under `[menu]` in `gameplay.toml`.
