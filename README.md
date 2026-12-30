@@ -7,7 +7,8 @@ launcher. The server needs no game, GPU or launcher, and runs on x64 Linux and W
 
 This repository is for server hosts. It holds the Linux installer, the Pterodactyl egg and the
 release notes, and each [release](https://github.com/PlaySixM/server/releases) carries the server
-archives. The server's source code is not public. The current version is **0.2.49**
+archives. The source code of the server is in
+[PlaySixM/SixM](https://github.com/PlaySixM/SixM). The current version is **0.2.49**
 ([changelog](CHANGELOG.md), [release notes](RELEASE_NOTES_0.2.49.md)).
 
 ## Install
@@ -208,5 +209,5 @@ sha256sum -c sixm-server-0.2.49-linux-x64.tar.gz.sha256
 
 ## Licence
 
-The files in this repository are published under the [SixM Community License](LICENSE): free to use, change and share for SixM, not for other platforms. The server binaries are provided under the terms in each download's
-`README.md` and `notices/` folder. The SixM name and logo are for the official project ([TRADEMARK.md](TRADEMARK.md)); contributions follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [CLA](CLA.md).
+The files in this repository are published under the [Mozilla Public License 2.0](LICENSE), like the server's [source code](https://github.com/PlaySixM/SixM). The notices of
+other projects are in each download's `notices/` folder. The SixM name and logo are for the official project ([TRADEMARK.md](TRADEMARK.md)); contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
